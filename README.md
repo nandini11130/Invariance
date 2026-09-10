@@ -10,6 +10,8 @@ See [docs/architecture.md](docs/architecture.md) for the pipeline diagram and de
 [docs/pitch_script.md](docs/pitch_script.md) for the 3-minute demo script, and
 [docs/evaluation_matrix.md](docs/evaluation_matrix.md) for the judging angle.
 
+For a non-technical, step-by-step setup + demo walkthrough, see [INSTRUCTIONS.md](INSTRUCTIONS.md).
+
 ## Prerequisites
 
 - Python 3.11+ (tested on 3.13)
