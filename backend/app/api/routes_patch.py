@@ -2,6 +2,7 @@
 import jsonpatch
 from fastapi import APIRouter, HTTPException
 
+from app.core.audit.summarizer import summarize_for_approval
 from app.core.patch_proposer import propose_patch
 from app.core.patch_proposer.rfc6902_builder import apply_patch
 from app.core.risk_engine.scorer import evaluate_patch_risk
@@ -13,7 +14,7 @@ router = APIRouter(prefix="/api", tags=["patch"])
 
 @router.post("/triage", response_model=NackTriageResponse)
 async def triage_nack(request: TriageRequest):
-    root_cause, patch_ops, rule_cited, confidence = propose_patch(
+    root_cause, patch_ops, rule_cited, confidence, agent_trace = propose_patch(
         request.order_id, request.original_payload, request.nack_reason
     )
 
@@ -28,6 +29,10 @@ async def triage_nack(request: TriageRequest):
     except jsonpatch.JsonPatchException:
         patched_preview = None
 
+    suggested_justification = None
+    if policy_eval.requires_maker_checker:
+        suggested_justification = summarize_for_approval(root_cause, parsed_patch, policy_eval)
+
     return NackTriageResponse(
         order_id=request.order_id,
         root_cause_analysis=root_cause,
@@ -37,4 +42,6 @@ async def triage_nack(request: TriageRequest):
         policy=policy_eval,
         original_payload=request.original_payload,
         patched_preview=patched_preview,
+        suggested_justification=suggested_justification,
+        agent_trace=agent_trace,
     )

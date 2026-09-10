@@ -71,3 +71,19 @@ def lookup_postal(city: str) -> dict | None:
     if not row:
         return None
     return {"city": row[0], "sanitized_zip": row[1]}
+
+
+def iter_catalog() -> dict:
+    """Raw SKU -> catalog row mapping, for RAG indexing (not for lookup; use lookup_sku)."""
+    return _catalog
+
+
+def iter_nodes() -> dict:
+    """Raw node_id -> topology row mapping, for RAG indexing (not for lookup; use lookup_node)."""
+    return _nodes
+
+
+def iter_postal() -> dict:
+    """Raw city -> sanitized zip mapping, for RAG indexing (not for lookup; use lookup_postal)."""
+    return _postal
+

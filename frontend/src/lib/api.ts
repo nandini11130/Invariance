@@ -29,6 +29,12 @@ export interface Scenario {
   expected_tier: RiskTier;
 }
 
+export interface AgentToolCall {
+  tool: string;
+  args: Record<string, unknown>;
+  result: Record<string, unknown>;
+}
+
 export interface NackTriageResponse {
   order_id: string;
   root_cause_analysis: string;
@@ -38,6 +44,8 @@ export interface NackTriageResponse {
   policy: PolicyEvaluationResult;
   original_payload: Record<string, unknown>;
   patched_preview?: Record<string, unknown> | null;
+  suggested_justification?: string | null;
+  agent_trace: AgentToolCall[];
 }
 
 export interface DryRunResult {

@@ -180,6 +180,18 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
                   <li key={v}>{v}</li>
                 ))}
               </ul>
+              {triage.agent_trace.length > 0 && (
+                <div className="mt-3 rounded-md border border-gray-800 bg-black/30 p-2">
+                  <p className="text-xs uppercase tracking-wide text-gray-500">Diagnostic agent tool calls</p>
+                  <ul className="mt-1 space-y-1 text-xs font-mono text-gray-400">
+                    {triage.agent_trace.map((call, i) => (
+                      <li key={i}>
+                        {call.tool}({JSON.stringify(call.args)})
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <div className="rounded-lg border border-gray-800 bg-gray-900/40 p-2">
@@ -227,6 +239,7 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
           submitting={busy}
           onSubmit={handleApprove}
           onClose={() => setShowModal(false)}
+          suggestedJustification={triage.suggested_justification}
         />
       )}
     </main>

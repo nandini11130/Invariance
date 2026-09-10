@@ -1,22 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { Lock, ShieldCheck } from "lucide-react";
+import { Lock, ShieldCheck, Sparkles } from "lucide-react";
 
 export default function MakerCheckerPanel({
   orderId,
   onSubmit,
   onClose,
   submitting,
+  suggestedJustification,
 }: {
   orderId: string;
   onSubmit: (role: string, approverId: string, justification: string) => void;
   onClose: () => void;
   submitting: boolean;
+  suggestedJustification?: string | null;
 }) {
   const [role, setRole] = useState("FulfillmentDirector");
   const [approverId, setApproverId] = useState("");
-  const [justification, setJustification] = useState("");
+  const [justification, setJustification] = useState(suggestedJustification || "");
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
@@ -49,6 +51,11 @@ export default function MakerCheckerPanel({
         />
 
         <label className="mt-3 block text-xs text-gray-400">Audit justification</label>
+        {suggestedJustification && (
+          <p className="mt-1 flex items-center gap-1 text-xs text-sky-400">
+            <Sparkles size={12} /> AI-drafted summary prefilled below — review and edit before signing.
+          </p>
+        )}
         <textarea
           className="mt-1 w-full rounded-md bg-gray-900 border border-gray-700 p-2 text-sm"
           rows={3}

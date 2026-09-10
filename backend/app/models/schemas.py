@@ -7,6 +7,19 @@ from app.models.patch_models import JsonPatchOperation
 from app.models.risk_models import PolicyEvaluationResult, RiskTier
 
 
+class LLMPatchProposal(BaseModel):
+    """Structured-output contract for the LLM/agent diagnostic step only.
+
+    Deliberately excludes `policy` — risk tiering is never something the model decides;
+    that stays with app.core.risk_engine (see docs/architecture.md).
+    """
+
+    root_cause_analysis: str
+    proposed_patch: List[JsonPatchOperation]
+    confidence_score: float = Field(..., ge=0.0, le=1.0)
+    referenced_catalog_rule: Optional[str] = None
+
+
 class NackTriageResponse(BaseModel):
     order_id: str
     root_cause_analysis: str
@@ -16,6 +29,8 @@ class NackTriageResponse(BaseModel):
     policy: PolicyEvaluationResult
     original_payload: dict
     patched_preview: Optional[dict] = None
+    suggested_justification: Optional[str] = None
+    agent_trace: List[dict] = Field(default_factory=list)
 
 
 class TriageRequest(BaseModel):
