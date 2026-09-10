@@ -1,0 +1,15 @@
+{
+  "order_id": "ORD-100311",
+  "nack_reason": "NODE_INACTIVE: fulfillment_node_id is decommissioned",
+  "payload": {
+    "order_id": "ORD-100311",
+    "fulfillment_node_id": "DARKSTORE-EAST-04",
+    "shipping_address": {
+      "address_line_1": "44 Marine Drive",
+      "city": "Mumbai",
+      "postal_code": "400001",
+      "country_code": "IN"
+    },
+    "lines": [{ "sku": "SKU-EA-02", "uom": "EA", "quantity": 1, "unit_price": 1299.0 }]
+  }
+}

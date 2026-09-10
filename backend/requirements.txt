@@ -5,3 +5,5 @@ jsonpatch
 duckdb
 instructor
 openai
+python-dotenv
+pytest

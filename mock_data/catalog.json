@@ -1,0 +1,14 @@
+{
+  "SKU-BUNDLE-01": {
+    "each_uom": "EA",
+    "case_uom": "CS",
+    "case_multiplier": 12,
+    "rule_ref": "Catalog Rule 401: Bundle SKU converts 1 CS to 12 EA for WMS intake."
+  },
+  "SKU-BUNDLE-02": {
+    "each_uom": "EA",
+    "case_uom": "CS",
+    "case_multiplier": 6,
+    "rule_ref": "Catalog Rule 402: Multipack SKU converts 1 CS to 6 EA for WMS intake."
+  }
+}

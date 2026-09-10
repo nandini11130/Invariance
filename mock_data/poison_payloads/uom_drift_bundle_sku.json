@@ -1,0 +1,15 @@
+{
+  "order_id": "ORD-100488",
+  "nack_reason": "INVALID_UOM: line 0 unit of measure not accepted by WMS intake",
+  "payload": {
+    "order_id": "ORD-100488",
+    "fulfillment_node_id": "WH-CENTRAL-01",
+    "shipping_address": {
+      "address_line_1": "9 Residency Road",
+      "city": "Bengaluru",
+      "postal_code": "560100",
+      "country_code": "IN"
+    },
+    "lines": [{ "sku": "SKU-BUNDLE-01", "uom": "CS", "quantity": 1, "unit_price": 8999.0 }]
+  }
+}

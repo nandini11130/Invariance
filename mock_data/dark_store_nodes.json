@@ -1,0 +1,5 @@
+{
+  "DARKSTORE-EAST-04": { "status": "INACTIVE", "fallback_node_id": "WH-CENTRAL-01" },
+  "WH-DECOM-99": { "status": "INACTIVE", "fallback_node_id": "WH-CENTRAL-01" },
+  "WH-CENTRAL-01": { "status": "ACTIVE", "fallback_node_id": null }
+}

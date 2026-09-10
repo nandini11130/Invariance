@@ -1,0 +1,15 @@
+{
+  "order_id": "ORD-100245",
+  "nack_reason": "INVALID_ZIP: postal_code failed carrier validation",
+  "payload": {
+    "order_id": "ORD-100245",
+    "fulfillment_node_id": "WH-CENTRAL-01",
+    "shipping_address": {
+      "address_line_1": "221B MG Road",
+      "city": "Bengaluru",
+      "postal_code": "56010",
+      "country_code": "IN"
+    },
+    "lines": [{ "sku": "SKU-EA-01", "uom": "EA", "quantity": 2, "unit_price": 499.0 }]
+  }
+}
