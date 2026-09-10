@@ -16,3 +16,4 @@ out/
 # Editor / OS
 .vscode/
 .DS_Store
+backend/pip_install_log.txt
