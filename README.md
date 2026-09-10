@@ -99,6 +99,8 @@ frontend/
     components/
       Dashboard/                  Shared dashboard shell (scenario picker, triage, replay/approve flow)
       ArchitectureVisualizer/     Live pipeline stage highlighting
+      InvestigationTimeline/      Step-by-step narrative: fail -> AI investigates/cites/proposes -> risk scored -> replay -> audit -> KPI
+      BusinessImpact/             Order value unblocked + session KPI totals (orders remediated, value protected)
       PatchDiffViewer/            react-diff-viewer side-by-side original vs patched payload
       RiskScoreBadge/             Green/Amber/Red risk indicator
       PreflightResult/            "200 OK — Schema Validated" dry-run banner
@@ -106,6 +108,7 @@ frontend/
       AuditLedger/                SHA-256 chain viewer
       ScenarioCard/               Demo scenario picker card
     lib/api.ts                     Typed fetch client for the FastAPI backend
+    lib/timeline.ts                 Derives Investigation Timeline step statuses + order-value math
   package.json, Dockerfile
 
 mock_data/

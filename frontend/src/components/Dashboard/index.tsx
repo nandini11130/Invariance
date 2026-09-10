@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { PlayCircle, Zap, ShieldAlert } from "lucide-react";
 import { api, AuditRecord, DryRunResult, NackTriageResponse, Scenario } from "@/lib/api";
+import { buildTimelineSteps, computeOrderValue } from "@/lib/timeline";
 import ScenarioCard from "@/components/ScenarioCard";
 import RiskScoreBadge from "@/components/RiskScoreBadge";
 import PatchDiffViewer from "@/components/PatchDiffViewer";
 import AuditLedger from "@/components/AuditLedger";
 import MakerCheckerPanel from "@/components/MakerCheckerPanel";
 import PreflightResult from "@/components/PreflightResult";
+import InvestigationTimeline from "@/components/InvestigationTimeline";
+import BusinessImpact from "@/components/BusinessImpact";
 import ArchitectureVisualizer, { PipelineStage } from "@/components/ArchitectureVisualizer";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), { ssr: false });
@@ -18,6 +21,7 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [selected, setSelected] = useState<Scenario | null>(null);
   const [triage, setTriage] = useState<NackTriageResponse | null>(null);
+  const [triaging, setTriaging] = useState(false);
   const [dryRunResult, setDryRunResult] = useState<DryRunResult | null>(null);
   const [stage, setStage] = useState<PipelineStage>("idle");
   const [busy, setBusy] = useState(false);
@@ -26,6 +30,7 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
   const [showModal, setShowModal] = useState(false);
   const [auditEntries, setAuditEntries] = useState<AuditRecord[]>([]);
   const [chainValid, setChainValid] = useState(true);
+  const [kpiTotals, setKpiTotals] = useState({ orders: 0, valueProtected: 0 });
 
   useEffect(() => {
     api
@@ -60,6 +65,7 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
     setStatus(null);
     setError(null);
     setBusy(true);
+    setTriaging(true);
     try {
       const result = await api.triage({
         order_id: scenario.order_id,
@@ -72,6 +78,7 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
       setError(String(e));
     } finally {
       setBusy(false);
+      setTriaging(false);
     }
   }
 
@@ -91,6 +98,10 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
       setDryRunResult(result.dry_run);
       setStage("complete");
       setStatus(`Zero-touch auto-replay succeeded: ${result.dry_run.message}`);
+      setKpiTotals((prev) => ({
+        orders: prev.orders + 1,
+        valueProtected: prev.valueProtected + computeOrderValue(triage.original_payload),
+      }));
       refreshAudit();
     } catch (e) {
       setError(String(e));
@@ -118,6 +129,10 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
       setStage("complete");
       setStatus(`Maker-checker approved and replayed: ${result.dry_run.message}`);
       setShowModal(false);
+      setKpiTotals((prev) => ({
+        orders: prev.orders + 1,
+        valueProtected: prev.valueProtected + computeOrderValue(triage.original_payload),
+      }));
       refreshAudit();
     } catch (e) {
       setError(String(e));
@@ -228,6 +243,22 @@ export default function Dashboard({ initialScenarioId }: { initialScenarioId?: s
 
           <div className="space-y-4">
             <PatchDiffViewer original={triage.original_payload} patched={triage.patched_preview} />
+            <InvestigationTimeline
+              steps={buildTimelineSteps({
+                selected: !!selected,
+                triaging,
+                triage,
+                dryRunResult,
+                replayed: stage === "complete",
+              })}
+            />
+            {stage === "complete" && (
+              <BusinessImpact
+                orderValue={computeOrderValue(triage.original_payload)}
+                totalOrders={kpiTotals.orders}
+                totalValueProtected={kpiTotals.valueProtected}
+              />
+            )}
             <AuditLedger entries={auditEntries} chainValid={chainValid} />
           </div>
         </section>
