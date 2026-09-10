@@ -10,13 +10,30 @@ See [docs/architecture.md](docs/architecture.md) for the pipeline diagram and de
 [docs/pitch_script.md](docs/pitch_script.md) for the 3-minute demo script, and
 [docs/evaluation_matrix.md](docs/evaluation_matrix.md) for the judging angle.
 
-## Run it
+## Prerequisites
+
+- Python 3.11+ (tested on 3.13)
+- Node.js 18+ (tested with Next.js 16, which requires Node 18.18+)
+- Git
+
+## Clone
+
+```powershell
+git clone https://github.com/Infosys-EAIS-CRL-AI-Hackathon/GitHappens_Bangalore_EmpID_1415586.git
+cd GitHappens_Bangalore_EmpID_1415586
+```
+
+## Install & run
+
+Backend (FastAPI):
 
 ```powershell
 cd backend
 pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8000
 ```
+
+Frontend (Next.js), in a second terminal:
 
 ```powershell
 cd frontend
@@ -29,9 +46,25 @@ Open http://localhost:3000 — pick a scenario card (or go straight to `/demo/au
 auto-replay or maker-checker sign-off → SHA-256 audit entry. The backend also serves interactive
 API docs at http://127.0.0.1:8000/docs.
 
-Copy `.env.example` to `.env` (backend) / `frontend/.env.local` if you want to set
-`OPENAI_API_KEY` (enables the real LLM patch proposer instead of the deterministic fallback) or
-override `NEXT_PUBLIC_API_BASE` / `CORS_ORIGINS`.
+### Optional: environment variables
+
+Copy `.env.example` to `.env` in `backend/` if you want to set `OPENAI_API_KEY` (enables the real
+LLM/agent patch proposer instead of the deterministic fallback) or override `CORS_ORIGINS`:
+
+```powershell
+cd backend
+Copy-Item ..\.env.example .env
+```
+
+For the frontend, create `frontend/.env.local` if the backend isn't on the default
+`http://127.0.0.1:8000`:
+
+```
+NEXT_PUBLIC_API_BASE=http://127.0.0.1:8000
+```
+
+Without `OPENAI_API_KEY` set, the app still runs end-to-end using the deterministic,
+catalog-grounded fallback — no key is required for the demo.
 
 ## Project layout
 
@@ -98,4 +131,25 @@ catalog-grounded rules.
 ```powershell
 cd backend
 python -m pytest -q
+```
+
+## Contributing / pushing changes
+
+This repo has two branches: `main` (stable) and `feature/full-app` (active development). Standard
+workflow:
+
+```powershell
+git checkout feature/full-app
+git add -A
+git commit -m "Describe your change"
+git push origin feature/full-app
+```
+
+To promote `feature/full-app` into `main`:
+
+```powershell
+git checkout main
+git merge feature/full-app
+git push origin main
+git checkout feature/full-app
 ```
